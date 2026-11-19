@@ -26,32 +26,6 @@ return [
             ],
         ],
         'storage' => [
-            'stores' => [
-                'export_status' => [
-                    'adapter' => 'local',
-                    'dir' => "$baseDir/exports/status",
-                ],
-                'import_uploads' => [
-                    'adapter' => 'local',
-                    'dir' => "$baseDir/imports/uploads",
-                ],
-                'import_dumps' => [
-                    'adapter' => 'local',
-                    'dir' => "$baseDir/imports/dumps",
-                ],
-                'import_status' => [
-                    'adapter' => 'local',
-                    'dir' => "$baseDir/imports/status",
-                ],
-                'pgsql_dumps' => [
-                    'adapter' => 'local',
-                    'dir' => '/var/www/docker/scripts/seeds/pgsql/sql',
-                ],
-                'mysql_dumps' => [
-                    'adapter' => 'local',
-                    'dir' => '/var/www/docker/scripts/seeds/mysql/sql',
-                ],
-            ],
         ],
         'upload' => [
             'enabled' => true,
