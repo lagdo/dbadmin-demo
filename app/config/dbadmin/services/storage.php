@@ -23,6 +23,19 @@ return [
         {
             return "/export.php?file=$filename";
         }
+        public function dumps(): array
+        {
+            return [
+                // 'databases' => [
+                //     // A label to be display in the select form.
+                //     'label' => 'Database dumps',
+                //     // The path to a local directory
+                //     'directory' => '',
+                //     // A storage entry in the Jaxon config.
+                //     'storage' => '',
+                // ],
+            ];
+        }
     },
 
     // 'import' => null, // No import.
@@ -56,10 +69,6 @@ return [
                 //     'storage' => '',
                 // ],
             ];
-        }
-        public function dumpLabels(): array
-        {
-            return [];
         }
     },
 ];
