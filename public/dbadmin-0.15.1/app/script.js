@@ -137,6 +137,25 @@ jaxon.dbadmin = {};
     };
 
     /**
+     * @param {string} selectActionId
+     * @param {string} storageFieldId
+     * @param {string} gzipFieldId
+     *
+     * @returns {void}
+     */
+    self.onExportActionChanged = (selectActionId, storageFieldId, gzipFieldId) => {
+        const selectValue = $(`#${selectActionId}`).val();
+        selectValue === 'open' && $('input', `#${gzipFieldId}`).prop('checked', false);
+        $('input', `#${gzipFieldId}`).prop('disabled', selectValue === 'open');
+
+        // Show or hide the storage fields.
+        const storageField = $(`#${storageFieldId}`);
+        const hideStorageFields = selectValue !== 'store';
+        storageField.css('display', hideStorageFields ? 'none' : 'block');
+        $('input, button', storageField).prop('disabled', hideStorageFields);
+    };
+
+    /**
      * @param {string} url
      *
      * @returns {void}

@@ -26,10 +26,19 @@ header('Cache-Control: no-cache');
 header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
 
-foreach ($exports as $export) {
+$writer = function(string $export) {
     echo $export;
     if (ob_get_level() > 0) {
         ob_flush();
     }
     flush();
+};
+// The returned value is a closure.
+if (is_a($exports, Closure::class)) {
+    $exports($writer);
+    return;
+}
+// The returned value is a generator.
+foreach ($exports as $export) {
+    $writer($export);
 }
