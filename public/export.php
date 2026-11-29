@@ -14,8 +14,8 @@ if ($filename === null) {
 /** @var ExportService */
 $service = Export::instance();
 $options = $service->options($filename, ['timeLimit' => 0]);
-$exports = $options === null ? null : $service->export($options);
-if ($exports === null) {
+$outputs = $options === null ? null : $service->export($options);
+if ($outputs === null) {
     send_error("Unable to export file $filename.");
     return;
 }
@@ -26,19 +26,19 @@ header('Cache-Control: no-cache');
 header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
 
-$writer = function(string $export) {
-    echo $export;
+$writer = function(string $output) {
+    echo $output;
     if (ob_get_level() > 0) {
         ob_flush();
     }
     flush();
 };
 // The returned value is a closure.
-if (is_a($exports, Closure::class)) {
-    $exports($writer);
+if (is_a($outputs, Closure::class)) {
+    $outputs($writer);
     return;
 }
 // The returned value is a generator.
-foreach ($exports as $export) {
-    $writer($export);
+foreach ($outputs as $output) {
+    $writer($output);
 }

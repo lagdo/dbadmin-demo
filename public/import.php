@@ -14,8 +14,8 @@ if ($filename === null) {
 /** @var ImportService */
 $service = Import::instance();
 $options = $service->options($filename, ['timeLimit' => 0]);
-$imports = $options === null ? null : $service->import($options);
-if ($imports === null) {
+$outputs = $options === null ? null : $service->import($options);
+if ($outputs === null) {
     send_error("Unable to import file $filename.");
     return;
 }
@@ -26,8 +26,8 @@ header('Cache-Control: no-cache');
 header('Connection: keep-alive');
 header('X-Accel-Buffering: no');
 
-foreach ($imports as $import) {
-    echo $import;
+foreach ($outputs as $output) {
+    echo $output;
     if (ob_get_level() > 0) {
         ob_flush();
     }
