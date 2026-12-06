@@ -61,13 +61,14 @@ function setup_app(): void
     // Register the AWS S3 storage adapter.
     storage()->registerDriver('aws-s3', function(string $sRootDir, array $aOptions) {
         $client = new S3Client($aOptions['client'] ?? []);
-        $forwardedOptions = [
-            ...AwsS3V3Adapter::AVAILABLE_OPTIONS,
-            'ContentMD5',
-            'ContentSHA256',
-        ];
-        return new AwsS3V3Adapter($client, $aOptions['bucket'] ?? '',
-            $sRootDir, forwardedOptions: $forwardedOptions);
+        // $forwardedOptions = [
+        //     ...AwsS3V3Adapter::AVAILABLE_OPTIONS,
+        //     'ContentMD5',
+        //     'ContentSHA256',
+        // ];
+        // return new AwsS3V3Adapter($client, $aOptions['bucket'] ?? '',
+        //     $sRootDir, forwardedOptions: $forwardedOptions);
+        return new AwsS3V3Adapter($client, $aOptions['bucket'] ?? '', $sRootDir);
     });
     // Register the Azure Blob storage adapter.
     storage()->registerDriver('azure-blob', function(string $sRootDir, array $aOptions) {
