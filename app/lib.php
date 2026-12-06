@@ -111,3 +111,10 @@ function jaxon_ready(): string
         DbAuditPackage::class : DbAdminPackage::class;
     return attr()->package($class, 'ready');
 }
+
+function query_editor(): string
+{
+    $class = ($_GET['page'] ?? '') === 'audit' ?
+        DbAuditPackage::class : DbAdminPackage::class;
+    return jaxon()->di()->g($class)->editor();
+}

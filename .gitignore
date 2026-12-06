@@ -1,7 +1,6 @@
 composer.lock
 .env*
 cache/
-public/dbadmin/
 public/jaxon/
 /vendor/
 /.idea/

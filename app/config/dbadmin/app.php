@@ -14,9 +14,6 @@ return [
          * sb-admin, plain-admin, coreui5, or bulma.
          */
         'template' => 'bulma',
-        'assets' => [
-            'url' => '/dbadmin-0.15.1',
-        ],
         'query' => [
             // 'cm' for CodeMirror or 'ace' for Ace Editor.
             'editor' => 'cm',
